@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DK11SOS.hydraulic_2loop_certified_global_opt",
+    "DK11SOS.dh4g_looped_certified_global_opt",
+    "DK11SOS.level1_relaxation_strict_failure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Chordal-Sparse Lasserre Level-2 Moment-SOS & Lean 4.36.0 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg certifying global epsilon-optimality brackets via exact rational
+    Chordal-Sparse Lasserre Level-2 Putinar Sum-of-Squares (SOS)
+    decompositions alongside machine-checked relaxation embeddings and strict
+    Level-1 relaxation failure proofs on two synthetic, canonically
+    parameterized looped energy-fluid network benchmarks inspired by published
+    AAU/Grundfos hydraulic and DTU/Danfoss 4GDH governing equations (implying
+    no corporate endorsement or proprietary dataset use). Three flagship
+    theorems are exposed in Challenge.lean and proved in Solution.lean:
+    (1) Benchmark A (DK11SOS.hydraulic_2loop_certified_global_opt: 5-node,
+    5-pipe, 2-loop meshed hydraulic pump network with nonsmooth
+    Darcy-Weisbach friction h_i - h_j = r_e q_e |q_e| over all real flow
+    directions, two variable-speed centrifugal pumps, and competing
+    pressure-zone bounds h_3 <= 5, h_4 >= 7.5), proving that every physically
+    feasible state satisfies the global lower bound 7577/1000 = 7.577 and
+    unique flow-sign regime q_1 >= 0, q_2 >= 0, q_3 < 0, q_4 >= 0, q_5 < 0
+    (eliminating all 31 alternative flow-direction orthants), and proving
+    existence of a physically feasible state with power <= 7579/1000
+    (0.026% certified bracket; proved in BenchmarkA.lean via two 10x10
+    chordal clique Gram blocks plus Putinar multipliers and an explicit
+    closed-form Real.sqrt witness);
+    (2) Benchmark B (DK11SOS.dh4g_looped_certified_global_opt: looped coupled
+    thermo-hydraulic 4GDH network with c_p = 4.18 kJ/(kg*K), P_load = 313.5 kW,
+    55-75 C CHP supply, 48 C waste-heat prosumer, 30 C return, hydraulic heads
+    in 10 m units, fixed per-pipe temperature drops, return-pipe hydraulics
+    omitted, and bilinear thermal mixing at Nodes 2 and 3), proving that every
+    physically feasible state satisfies the global lower bound 511/25 = 20.44
+    and proving existence of a physically feasible state with cost
+    <= 4089/200 = 20.445 (0.024% certified bracket; proved in BenchmarkB.lean
+    via two 15x15 chordal clique Gram blocks plus Putinar multipliers and an
+    explicit closed-form Real.sqrt witness); and
+    (3) Level-1 relaxation embeddings and strict failure
+    (DK11SOS.level1_relaxation_strict_failure), proving that every physically
+    feasible Benchmark A state satisfies the one-sided Darcy-Weisbach friction
+    relaxation and admits an objective-preserving 5x5 moment matrix in the
+    box-strengthened Level-1 Shor SDP (single-variable degree-2 box products,
+    without cross-variable McCormick/RLT cuts), that every physically feasible
+    Benchmark B state admits an objective-preserving 6x6 moment matrix in the
+    corresponding box-strengthened Level-1 Shor SDP (proved via rank-1 outer
+    products in ShorFailure.lean), and that there exist relaxation-feasible
+    points/moment matrices with objectives <= 237/50 = 4.74 (>= 37.4% below
+    7.577), <= 101/20 = 5.05 (>= 33.35% below 7.577), and <= 393/20 = 19.65
+    (>= 3.86% below 20.44) (proved in ShorFailure.lean via an explicit
+    rational state and CholeskyNat-certified 5x5 and 6x6 rational PSD moment
+    matrices). All six rational PSD matrices (two 10x10, two 15x15, one 5x5,
+    and one 6x6) are certified positive semidefinite in pure exact
+    natural-number arithmetic in DK11SOS/CholeskyNat.lean via a scaled
+    Cholesky approximation (S = 2^30, S^2 = 2^60, DEN = 1) combined with an
+    exact integer symmetric diagonal-dominance check on the residual
+    E = 2^60 W - R R^T, paired with explicit rational SOS multipliers and
+    canonical normalized pure-Nat polynomial identity checks in
+    DK11SOS/Poly5.lean. Zero sorry in Solution, zero native_decide, zero
+    floating-point arithmetic, and standard axioms only.
+  authors:
+    - "Anders Houlberg"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.OC"
+    - "eess.SY"
+    - "cs.LO"
+  msc2020:
+    - "90C22"
+    - "90C26"
+    - "90C35"
+    - "68V20"
+
+sources:
+  - title: "Exact Chordal-Sparse Lasserre Level-2 Moment-SOS and Lean 4 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks"
+    authors:
+      - "Anders Houlberg"
+    id: "dk11-grundfos-danfoss-sos-v1"
+    type: "other"
+    location: "https://github.com/joangorting/ainders-hydraulic-dh-sos-lean4"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Author's companion v1.0.0 technical paper (dk11_grundfos_danfoss_sos.pdf)
+      with exact rational Clarabel Putinar-SOS certificates and numerical
+      multi-loop chordal scaling benchmarks (2 to 12 loops), distributed
+      alongside this repository in the v1.0.0 release archive.
+  - title: "Optimal Scheduling of Water Distribution Systems"
+    authors:
+      - "Manish Kumar Singh"
+      - "Vassilis Kekatos"
+    id: "10.1109/TCNS.2019.2939651"
+    type: "paper"
+    location: "https://doi.org/10.1109/tcns.2019.2939651"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      IEEE Trans. Control Netw. Syst. 7(2), 2020, 711-723; standard hydraulic
+      SOCP / MI-SOCP convex relaxation baseline for looped water distribution
+      networks.
+  - title: "Hydraulic Parameter Estimation for District Heating Based on Laboratory Experiments"
+    authors:
+      - "Felix Agner"
+      - "Christian Møller Jensen"
+      - "Anders Rantzer"
+      - "Carsten Skovmose Kallesøe"
+      - "Rafal Wisniewski"
+    id: "10.1016/j.energy.2024.133462"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.energy.2024.133462"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Energy 312, 2024, 133462; Aalborg University / Grundfos SWIL district
+      heating hydraulic modeling framework.
+  - title: "Chordal-TSSOS: A Moment-SOS Hierarchy That Exploits Term Sparsity with Chordal Extension"
+    authors:
+      - "Jie Wang"
+      - "Victor Magron"
+      - "Jean Bernard Lasserre"
+    id: "10.1137/20M1323564"
+    type: "paper"
+    location: "https://doi.org/10.1137/20m1323564"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      SIAM J. Optim. 31(1), 2021, 114-141; foundational chordal-sparse
+      Moment-SOS hierarchy methodology.
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI-assisted Lean 4 formalization workflow"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Proof production and pre-submission automated review: human-directed
+        Lean 4.36.0 proof engineering, Clarabel SDP/SOS synthesis,
+        exact-rational certificate rounding, and zero-prior-context blind
+        adversarial automated audits by claude-opus-5-6 culminating in a final
+        sign-off pass (0 blockers, 0 major findings) on the frozen Lean source
+        files.
+    - method: "agent"
+      framework: "Codex CLI"
+      models:
+        - "gpt-6.3-astra"
+      tool_setup: >-
+        External cross-family pre-submission adversarial review: independent
+        zero-prior-context blind automated audit by gpt-6.3-astra (reasoning
+        effort xhigh) on the exact same frozen Lean source files (0 blockers,
+        0 major findings, 0 minor findings).
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab, Copenhagen),
+    who oversaw problem formulation, workflow supervision, theorem statements,
+    provenance metadata, and publication approval (this author oversight is
+    not an independent mathematical peer review). All 13 Lean source files
+    (Challenge.lean, Solution.lean, DK11SOS.lean, and 10 DK11SOS/*.lean
+    modules) use Lean 4.36.0 module headers with zero sorry in Solution, zero
+    native_decide, zero floating-point arithmetic, and standard axioms only
+    [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves DK11SOS.hydraulic_2loop_certified_global_opt,
+    DK11SOS.dh4g_looped_certified_global_opt, and
+    DK11SOS.level1_relaxation_strict_failure in Lean 4.36.0 with Mathlib
+    v4.36.0 for two synthetic, canonically parameterized looped hydraulic and
+    4GDH network benchmarks. The multi-loop numerical scaling study (2 to 12
+    loops) is reported in the companion technical paper and release archive
+    and is not formalized in Lean. The only sorry stubs are the three
+    challenge declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "DK11SOS.hydraulic_2loop_certified_global_opt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "DK11SOS.dh4g_looped_certified_global_opt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "DK11SOS.level1_relaxation_strict_failure"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All physical state structures, governing equations, objectives, and
+    relaxation definitions in DK11SOS/Defs.lean match Challenge.lean;
+    Comparator mechanically verifies agreement of the three selected theorems
+    (and permitted axioms) between isolated Challenge.lean and Solution.lean
+    builds rather than checking textual file identity. Both benchmarks are
+    synthetic exact-rational networks implying no corporate endorsement or
+    proprietary data; Benchmark B models hydraulic heads in 10 m (~1 bar)
+    units, uses fixed per-pipe temperature drops, and omits return-pipe
+    hydraulics; the Level-1 Shor SDP relaxations include single-variable
+    degree-2 box products without cross-variable McCormick/RLT cuts; and the
+    2-to-12-loop numerical scaling study is outside the Lean formalization.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 (zero-prior-context pre-submission blind automated audit; not external human peer review)"
+    - "gpt-6.3-astra (xhigh; external cross-family zero-prior-context pre-submission blind automated audit; not external human peer review)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed
+    prior to submission. Anders Houlberg directed the project, inspected
+    theorem statements, provenance metadata, and release artifacts, and
+    approved publication. Pre-submission verification consisted of: (1) a
+    clean-build multi-kernel check on the frozen Lean 4.36.0 sources (fresh
+    lake --wfail build Solution DK11SOS, #print axioms, leanchecker --fresh
+    -v Solution, leanexport + nanoda_bin [13,631 decls] + con-ron --verified
+    [12,653 decls], and a local unsandboxed lake comparator diagnostic); and
+    (2) independent zero-prior-context blind automated sign-off audits by
+    claude-opus-5-6 and external cross-family gpt-6.3-astra (xhigh) on the
+    exact same frozen Lean source files (both 0 blockers, 0 major findings).
+    All 13/13 Lean source files plus LICENSE, comparator.json, lakefile.toml,
+    lake-manifest.json, and lean-toolchain in this v1.0.0 release are 100%
+    SHA-256 byte-identical to audited RC1. Palomar's own Linux x86_64 bwrap
+    mechanical verification and automated editorial review take place before
+    registration and are separate from pre-submission review.
+
+alignment:
+  namespace: "DK11SOS"
+  statements:
+    - source: "Benchmark A (synthetic 2-loop meshed hydraulic pump network): universal global lower bound 7577/1000 and unique flow-sign regime (q1 >= 0, q2 >= 0, q3 < 0, q4 >= 0, q5 < 0) across all real flow directions, plus existence of a physically feasible state with power <= 7579/1000 (0.026% optimality bracket; proved via two 10x10 chordal clique Gram blocks, Putinar multipliers, and an explicit closed-form Real.sqrt witness)"
+      lean: "DK11SOS.hydraulic_2loop_certified_global_opt"
+      module: "Solution"
+      status: "proved"
+    - source: "Benchmark B (synthetic looped coupled thermo-hydraulic 4G district heating network): universal global lower bound 511/25 = 20.44 plus existence of a physically feasible state with cost <= 4089/200 = 20.445 (0.024% optimality bracket; proved via two 15x15 chordal clique Gram blocks, Putinar multipliers, and an explicit closed-form Real.sqrt witness)"
+      lean: "DK11SOS.dh4g_looped_certified_global_opt"
+      module: "Solution"
+      status: "proved"
+    - source: "Formal relaxation embeddings into the one-sided Darcy-Weisbach friction relaxation and box-strengthened Level-1 Shor SDPs (proved via rank-1 moment lifts), plus existence of relaxation-feasible states/moment matrices achieving <= 237/50 = 4.74 on Benchmark A friction relaxation, <= 101/20 = 5.05 on Benchmark A Shor SDP, and <= 393/20 = 19.65 on Benchmark B Shor SDP (proved via an explicit rational state and CholeskyNat-certified 5x5 and 6x6 rational PSD matrices)"
+      lean: "DK11SOS.level1_relaxation_strict_failure"
+      module: "Solution"
+      status: "proved"

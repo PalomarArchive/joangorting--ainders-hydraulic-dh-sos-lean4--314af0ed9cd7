@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Exact Chordal-Sparse Lasserre Level-2 Moment-SOS and Lean 4 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks"
+message: "If you use this software or formalization, please cite it as below."
+type: software
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+    affiliation: "Ainders Math Lab, Copenhagen"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/joangorting/ainders-hydraulic-dh-sos-lean4"
+keywords:
+  - "Lean 4"
+  - "Formal Verification"
+  - "Lasserre Hierarchy"
+  - "Sum of Squares"
+  - "Chordal Sparsity"
+  - "Hydraulic Networks"
+  - "District Heating"
